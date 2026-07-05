@@ -1,0 +1,196 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Data Model: User-Scoped Collections
+    // ===============================================================
+    //
+    // All teacher data is nested under /users/{userId}/:
+    //   /users/{userId}/students/{studentId}
+    //   /users/{userId}/tasks/{taskId}
+    //   /users/{userId}/observations/{observationId}
+    //   /users/{userId}/notifications/{notificationId}
+    //
+    // Each user can only read/write their own data.
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function isValidUrl(url) {
+      return url is string && (url.matches("^https://.*") || url.matches("^http://.*"));
+    }
+
+    function isLinkedStudent(studentId) {
+      return isAuthenticated() && 
+        exists(/databases/$(database)/documents/studentProfiles/$(studentId)) &&
+        get(/databases/$(database)/documents/studentProfiles/$(studentId)).data.linkedStudentUid == request.auth.uid;
+    }
+
+    // ===============================================================
+    // User-Scoped Collection Rules
+    // ===============================================================
+
+    match /users/{userId} {
+      // Allow reading the user document itself (for future profile data)
+      allow read: if isOwner(userId);
+      allow write: if isOwner(userId);
+
+      // ── Students ─────────────────────────────────────────────────
+      match /students/{studentId} {
+        allow read: if isOwner(userId) || isLinkedStudent(studentId);
+        allow write: if isOwner(userId)
+          ? (
+              hasRequiredFields([
+                'id', 'name', 'grade', 'age', 'classification', 'accommodations',
+                'strengths', 'preferences', 'goals', 'avatar', 'attentionNeeded',
+                'meetingSoon', 'category', 'progress', 'todayGoal', 'todayGoalCompleted'
+              ])
+              && hasOnlyAllowedFields([
+                'id', 'name', 'grade', 'age', 'classification', 'accommodations',
+                'strengths', 'preferences', 'goals', 'avatar', 'attentionNeeded',
+                'meetingSoon', 'category', 'progress', 'todayGoal', 'todayGoalCompleted'
+              ])
+              && request.resource.data.name is string && request.resource.data.name.size() < 100
+              && request.resource.data.grade is string && request.resource.data.grade.size() < 50
+              && request.resource.data.age is number && request.resource.data.age > 0
+              && request.resource.data.classification is list
+              && request.resource.data.accommodations is list
+              && request.resource.data.strengths is list
+              && request.resource.data.preferences is list
+              && request.resource.data.goals is list
+              && (request.resource.data.avatar == null || isValidUrl(request.resource.data.avatar))
+              && request.resource.data.attentionNeeded is bool
+              && request.resource.data.meetingSoon is bool
+              && request.resource.data.category is list
+              && request.resource.data.progress is number && request.resource.data.progress >= 0 && request.resource.data.progress <= 100
+              && request.resource.data.todayGoal is string && request.resource.data.todayGoal.size() < 200
+              && request.resource.data.todayGoalCompleted is bool
+            )
+          : (
+              isLinkedStudent(studentId)
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['todayGoalCompleted'])
+            );
+      }
+
+      // ── Tasks ────────────────────────────────────────────────────
+      match /tasks/{taskId} {
+        allow read: if isOwner(userId);
+        allow write: if isOwner(userId)
+          && hasRequiredFields(['id', 'text', 'time', 'completed'])
+          && hasOnlyAllowedFields(['id', 'text', 'time', 'completed'])
+          && request.resource.data.text is string && request.resource.data.text.size() < 200
+          && request.resource.data.time is string && request.resource.data.time.size() < 100
+          && request.resource.data.completed is bool;
+      }
+
+      // ── Observations ─────────────────────────────────────────────
+      match /observations/{observationId} {
+        allow read: if isOwner(userId) || (resource != null && isLinkedStudent(resource.data.studentId));
+        allow write: if isOwner(userId)
+          ? (
+              hasRequiredFields(['id', 'studentId', 'studentName', 'category', 'text', 'timestamp', 'author'])
+              && hasOnlyAllowedFields(['id', 'studentId', 'studentName', 'category', 'text', 'timestamp', 'author'])
+              && request.resource.data.studentId is string
+              && request.resource.data.studentName is string && request.resource.data.studentName.size() < 100
+              && request.resource.data.category is string && request.resource.data.category.size() < 50
+              && request.resource.data.text is string && request.resource.data.text.size() < 1000
+              && request.resource.data.timestamp is string && request.resource.data.timestamp.size() < 100
+              && request.resource.data.author is string && request.resource.data.author.size() < 100
+            )
+          : (
+              // Student is allowed to create observations for themselves
+              isLinkedStudent(request.resource.data.studentId)
+              && hasRequiredFields(['id', 'studentId', 'studentName', 'category', 'text', 'timestamp', 'author'])
+              && hasOnlyAllowedFields(['id', 'studentId', 'studentName', 'category', 'text', 'timestamp', 'author'])
+              && request.resource.data.studentId is string
+              && request.resource.data.studentName is string && request.resource.data.studentName.size() < 100
+              && request.resource.data.category is string && request.resource.data.category.size() < 50
+              && request.resource.data.text is string && request.resource.data.text.size() < 1000
+              && request.resource.data.timestamp is string && request.resource.data.timestamp.size() < 100
+              && request.resource.data.author is string && request.resource.data.author.size() < 100
+            );
+      }
+
+      // ── Notifications ────────────────────────────────────────────
+      match /notifications/{notificationId} {
+        allow read: if isOwner(userId);
+        allow write: if isOwner(userId)
+          ? (
+              hasRequiredFields(['id', 'title', 'description', 'time', 'read', 'type'])
+              && hasOnlyAllowedFields(['id', 'title', 'description', 'time', 'read', 'type'])
+              && request.resource.data.title is string && request.resource.data.title.size() < 100
+              && request.resource.data.description is string && request.resource.data.description.size() < 500
+              && request.resource.data.time is string && request.resource.data.time.size() < 100
+              && request.resource.data.read is bool
+              && request.resource.data.type in ['alert', 'event', 'info']
+            )
+          : (
+              // Student is allowed to create help alert notifications for their teacher
+              isAuthenticated()
+              && request.resource.data.type == 'alert'
+              && ('studentId' in request.resource.data)
+              && isLinkedStudent(request.resource.data.studentId)
+              && hasRequiredFields(['id', 'title', 'description', 'time', 'read', 'type', 'studentId'])
+              && hasOnlyAllowedFields(['id', 'title', 'description', 'time', 'read', 'type', 'studentId'])
+              && request.resource.data.title is string && request.resource.data.title.size() < 100
+              && request.resource.data.description is string && request.resource.data.description.size() < 500
+              && request.resource.data.time is string && request.resource.data.time.size() < 100
+              && request.resource.data.read is bool
+            );
+      }
+    }
+
+    // ===============================================================
+    // Student Portal Shared Collections
+    // ===============================================================
+
+    // Student Profiles (contains access settings and links auth uid to studentId)
+    match /studentProfiles/{studentId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && (
+        // Allow teachers to create or edit student profiles they own
+        (request.resource.data.teacherUid == request.auth.uid) ||
+        // Allow students to link their uid during redemption
+        (resource != null && resource.data.linkedStudentUid == null && request.resource.data.linkedStudentUid == request.auth.uid)
+      );
+    }
+
+    // Student Journal Logs (student reflections, readable by teacher and student)
+    match /studentJournals/{journalId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && (
+        // Student writing their own journal
+        (request.resource.data.studentUid == request.auth.uid) ||
+        // Teacher reading/updating journal metadata
+        (resource != null && resource.data.teacherUid == request.auth.uid)
+      );
+    }
+
+    // Student Invite codes (6-digit code document used for linking accounts)
+    match /studentInvites/{code} {
+      // Anyone can read/query an invite code to validate it during signup
+      allow read: if true;
+      // Only authenticated teachers can write invite codes
+      allow write: if isAuthenticated() && request.resource.data.teacherUid == request.auth.uid;
+    }
+  }
+}
+

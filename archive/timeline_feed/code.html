@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IEPilot - Timeline</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#9cf5c5",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-primary-fixed-variant": "#3c21c8",
+                        "outline-variant": "#c8c4d8",
+                        "surface-tint": "#5543e0",
+                        "outline": "#787587",
+                        "on-primary-fixed": "#140067",
+                        "primary-container": "#6d5ef9",
+                        "on-primary-container": "#ffffff",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#291800",
+                        "inverse-surface": "#213145",
+                        "on-tertiary-container": "#ffffff",
+                        "inverse-primary": "#c5c0ff",
+                        "tertiary": "#815400",
+                        "surface-container-low": "#eff4ff",
+                        "primary-fixed": "#e4dfff",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#006c47",
+                        "on-secondary-fixed": "#002113",
+                        "tertiary-container": "#a26b00",
+                        "on-surface": "#0b1c30",
+                        "primary-fixed-dim": "#c5c0ff",
+                        "secondary-fixed-dim": "#80d8aa",
+                        "surface-dim": "#cbdbf5",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#474555",
+                        "surface-container-high": "#dce9ff",
+                        "primary": "#5442df",
+                        "tertiary-fixed-dim": "#ffb951",
+                        "surface-container": "#e5eeff",
+                        "on-background": "#0b1c30",
+                        "secondary-container": "#99f2c2",
+                        "on-primary": "#ffffff",
+                        "surface": "#f8f9ff",
+                        "surface-variant": "#d3e4fe",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "background": "#f8f9ff",
+                        "tertiary-fixed": "#ffddb3",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#08714b",
+                        "surface-bright": "#f8f9ff",
+                        "on-secondary-fixed-variant": "#005235"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "xl": "48px",
+                        "sm": "12px",
+                        "margin-desktop": "40px",
+                        "gutter": "16px",
+                        "xs": "4px",
+                        "base": "8px",
+                        "md": "20px",
+                        "lg": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Quicksand"],
+                        "headline-lg-mobile": ["Quicksand"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display": ["Quicksand"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Quicksand"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["22px", { "lineHeight": "28px", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .timeline-card {
+            box-shadow: 0px 4px 20px rgba(109, 94, 249, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .timeline-card:active {
+            transform: scale(0.98);
+            box-shadow: 0px 2px 10px rgba(109, 94, 249, 0.04);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background antialiased font-body-md h-screen flex flex-col md:flex-row overflow-hidden">
+<!-- Top App Bar (Web & Mobile) -->
+<header class="bg-background dark:bg-background w-full top-0 sticky z-40">
+<div class="flex justify-between items-center px-margin-mobile py-base w-full max-w-[800px] mx-auto md:max-w-[1200px] md:px-margin-desktop">
+<div class="flex items-center gap-sm">
+<!-- Mobile Leading Profile, hidden on desktop -->
+<button aria-label="User Profile" class="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A small, friendly profile portrait of a smiling Special Education teacher with short brown hair, wearing a casual light blue sweater. The background is a soft, blurred classroom setting with natural lighting. The overall style is warm, modern, and inviting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeZ1QQomLUc5xIEW3U1Cs5-iEHankujtzlNbrXtQanrK4TXBAJqZWhGtZJ9AUywt5Bga5gp1qEzASnAsUftUrwtoWa8z2voXKb_OXqSizAPV_kJXtux2HmAK3y9S4HvGiqKnxq1Wgon7204z0LN_VBP60kcA0QN70nXHmW_BKQxUQKSLw2jD9Vvp_ndbrdfCVr1YfWn4Xy-wrAbaRUl1VhKqhhC03M7NkZpHc0urvOwOO5vShpkv3I43y1M9LHxwYQXkSAHt-fbg1x"/>
+</button>
+<!-- Brand Logo -->
+<h1 class="font-display text-display text-primary dark:text-primary-fixed tracking-tight">IEPilot</h1>
+</div>
+<!-- Desktop Navigation (Hidden on Mobile) -->
+<nav class="hidden md:flex items-center gap-md">
+<a class="font-label-md text-label-md text-on-surface-variant hover:opacity-80 transition-opacity" href="#">Home</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:opacity-80 transition-opacity" href="#">Students</a>
+<a class="font-label-md text-label-md text-primary font-bold hover:opacity-80 transition-opacity flex items-center gap-xs" href="#"><span class="material-symbols-outlined text-[18px]">add_circle</span> Capture</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:opacity-80 transition-opacity" href="#">Progress</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:opacity-80 transition-opacity" href="#">Settings</a>
+</nav>
+<div class="flex items-center gap-sm">
+<button aria-label="Notifications" class="w-10 h-10 rounded-full flex items-center justify-center text-primary dark:text-primary-fixed hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<!-- Desktop Leading Profile, hidden on mobile -->
+<button aria-label="User Profile" class="hidden md:flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A small, friendly profile portrait of a smiling Special Education teacher with short brown hair, wearing a casual light blue sweater. The background is a soft, blurred classroom setting with natural lighting. The overall style is warm, modern, and inviting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiM47AoHCPEKwzklLuOBTFtPLIWc1wp8-mIgsCcn67QtyjVgF5dxnX1I0G7lqYxrKJuUUr-PEbsQaKwARVs2eeECSySrEcb_O2T4bqDITZ1sLSEZYDm1iRbxqfBeYSUhMu534lLac6CjCuVVkAznAruBAf8zGSP2bHI4Jy1d99A8JviTZADXmY0jrZVhV999k_t8b6NcZlGht6CqWtUB-K2kOki-66P9tU3Yk2QgOcqfy4r1g4FXODh7-o2XKcyuE9nEzF9H6qXLg5"/>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto w-full pb-24 md:pb-0">
+<div class="max-w-[800px] mx-auto px-margin-mobile md:px-margin-desktop py-md">
+<!-- Header Section -->
+<div class="mb-lg flex justify-between items-end">
+<div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mb-xs">Timeline</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Classroom evidence &amp; observations</p>
+</div>
+<button class="bg-primary text-on-primary rounded-full px-md py-sm font-label-md text-label-md flex items-center gap-xs shadow-lg hover:shadow-xl transition-shadow active:scale-95 min-w-[48px] min-h-[48px]">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span class="hidden sm:inline">New Entry</span>
+</button>
+</div>
+<!-- Filters -->
+<div class="flex gap-sm mb-lg overflow-x-auto no-scrollbar pb-xs">
+<button class="whitespace-nowrap px-md py-sm rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm min-h-[48px]">All Evidence</button>
+<button class="whitespace-nowrap px-md py-sm rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-sm text-label-sm min-h-[48px]">Photos &amp; Videos</button>
+<button class="whitespace-nowrap px-md py-sm rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-sm text-label-sm min-h-[48px]">Voice Notes</button>
+<button class="whitespace-nowrap px-md py-sm rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-sm text-label-sm min-h-[48px]">AI Summaries</button>
+</div>
+<!-- Timeline Feed -->
+<div class="space-y-xl">
+<!-- Day Group: Today -->
+<div>
+<h3 class="font-label-md text-label-md text-outline mb-md sticky top-0 bg-background/90 backdrop-blur-sm py-xs z-10">Today, Oct 24</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Voice Note Card -->
+<div class="timeline-card bg-surface rounded-xl p-md flex flex-col gap-sm relative overflow-hidden group cursor-pointer">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -mr-8 -mt-8 z-0"></div>
+<div class="flex justify-between items-start z-10">
+<div class="flex items-center gap-xs">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[16px]">mic</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">10:15 AM</span>
+</div>
+<span class="bg-secondary-container text-on-secondary-container px-2 py-1 rounded-full font-label-sm text-[10px] uppercase tracking-wider">Behavior</span>
+</div>
+<div class="z-10 mt-xs">
+<h4 class="font-headline-md text-headline-md text-on-surface mb-xs line-clamp-1">Morning Transition Note</h4>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Leo had a smooth transition from morning meeting to math centers today. Used his visual schedule independently without prompting.</p>
+</div>
+<!-- Audio Player Mockup -->
+<div class="mt-auto z-10 pt-sm border-t border-surface-container-highest flex items-center gap-sm">
+<button class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-surface-tint transition-colors">
+<span class="material-symbols-outlined fill text-[18px]">play_arrow</span>
+</button>
+<div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="w-1/3 h-full bg-primary rounded-full"></div>
+</div>
+<span class="font-label-sm text-label-sm text-outline">0:45</span>
+</div>
+</div>
+<!-- Photo Card -->
+<div class="timeline-card bg-surface rounded-xl overflow-hidden flex flex-col relative group cursor-pointer">
+<div class="relative h-48 w-full bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A candid, warm photo of a young student's hands actively assembling a colorful wooden puzzle on a light wooden desk. The classroom environment is softly blurred in the background, showing gentle natural light filtering through a window. The focus is sharp on the activity, conveying a sense of focused learning and achievement." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCW1QzBP0eYGg5_HYhWy8ysbCsQF2bo4fg3VQeQKCeSTHB-5Ce5CCJR2KRPcaPl2HPrWcu4XicACLiIHPD1zcUbXjrP0Oj6ZO3WuWAJe1cDcyYx6YLpwBL2lGfvSgEZBbnki53wGfxx4cQC1kXKhXkB8AUCwmgV__OfOlcXFpVc8dDCNKnycm7KxPP1gevA2qPyuY6eL4GA7MzihuRd_CJvCkUj8EtKkY0g3Zp9iXEwiV6BwdWUjb_zX-ddPf8zTbJJCrJsvn-wEJeH"/>
+<div class="absolute top-md right-md bg-background/80 backdrop-blur-md rounded-full px-sm py-xs flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px] text-primary">image</span>
+<span class="font-label-sm text-[10px] text-on-surface font-semibold">12:30 PM</span>
+</div>
+</div>
+<div class="p-md flex flex-col gap-xs">
+<div class="flex justify-between items-center mb-xs">
+<h4 class="font-headline-md text-headline-md text-on-surface line-clamp-1">Puzzle Completion</h4>
+<span class="bg-primary-container text-on-primary-container px-2 py-1 rounded-full font-label-sm text-[10px] uppercase tracking-wider">Fine Motor</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Sarah completed the 24-piece puzzle. First time finishing it without assistance.</p>
+<div class="mt-sm flex items-center gap-xs">
+<div class="w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden border border-surface">
+<img class="w-full h-full object-cover" data-alt="A tiny profile photo of a young girl with blonde pigtails." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgIaHdLjOW87yflSdogseSU1taWOykugs6FtdULZuwGGRAhsHoPmm4PnD-flS8MQOTNG6qRQTrnojVCkBqMHPmIa0ak6GLUfhIBcSCdRtQlrO9Ljq5YVyFdXS-h9go1ujA6sZZpiHnTcGqNgihn-4Ve-y701dAN3AViUuqCzb6wwePdJR3jluFVubTXUKKtgSCkKayyz_npoIhw6mJ3JS4_wSHULHuUup_X2WV71FXZSmPnEwclZGK8O4q1a_mpyKERUvrBJvTxCBs"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sarah J.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Day Group: Yesterday -->
+<div>
+<h3 class="font-label-md text-label-md text-outline mb-md sticky top-0 bg-background/90 backdrop-blur-sm py-xs z-10">Yesterday, Oct 23</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- AI Summary Card (Full Width on mobile, 1 col on md) -->
+<div class="timeline-card bg-gradient-to-br from-surface to-surface-container-low border border-primary/10 rounded-xl p-md flex flex-col gap-sm relative group cursor-pointer md:col-span-2">
+<div class="flex items-center gap-sm mb-xs">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface">Weekly Social Observation Summary</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Generated yesterday at 3:00 PM</span>
+</div>
+</div>
+<div class="bg-surface rounded-lg p-sm mt-xs shadow-sm">
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-3">
+                                     Based on 5 observations this week, Maya is showing increased willingness to initiate play with peers. She successfully joined group activities 3 times during recess, a 50% improvement from last week. Continues to need minor prompting for sharing materials during structured art time.
+                                 </p>
+</div>
+<div class="flex gap-xs mt-xs">
+<span class="bg-surface-container-highest text-on-surface px-sm py-xs rounded-full font-label-sm text-[12px]">Social Skills</span>
+<span class="bg-surface-container-highest text-on-surface px-sm py-xs rounded-full font-label-sm text-[12px]">Maya T.</span>
+</div>
+</div>
+<!-- Video Card -->
+<div class="timeline-card bg-surface rounded-xl overflow-hidden flex flex-col relative group cursor-pointer">
+<div class="relative h-40 w-full bg-surface-container flex items-center justify-center">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="A blurred classroom scene showing kids sitting in a circle on a rug. Overlaid is a semi-transparent dark tint and a prominent white play button icon in the center, indicating a video thumbnail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvBFmrVjSBe4GLZfKiEBXERH6zPk8mQP2fqsjTWWf4n3VpiaTA26K177f2rwqO_jf9JnIgDTOv1k9kvRG--ng78ldlsl0OnSzZ9b0B1qAFcV6kAxVrRpTcmyM00HxpI2QROxqp6tO5r3lvNAtZRzJH7g7W-EoDO8rscFWoi7dcG-l0n0590bQBoQfK2PPVtBPw3XGLUAv-K9dEQEJHNtKebFL6cSl4Gs9kDMRuuMXvNaXqpkLQRT3mFhRrXwsfqX_KTjtAWIh9bBqt"/>
+<div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+<div class="w-12 h-12 rounded-full bg-white/30 backdrop-blur-md flex items-center justify-center text-white border border-white/50">
+<span class="material-symbols-outlined fill text-[24px]">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-sm right-sm bg-black/60 text-white rounded px-2 py-0.5 font-label-sm text-[10px]">
+                                    0:22
+                                </div>
+<div class="absolute top-md right-md bg-background/80 backdrop-blur-md rounded-full px-sm py-xs flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px] text-primary">videocam</span>
+<span class="font-label-sm text-[10px] text-on-surface font-semibold">1:15 PM</span>
+</div>
+</div>
+<div class="p-md flex flex-col gap-xs">
+<div class="flex justify-between items-center mb-xs">
+<h4 class="font-headline-md text-headline-md text-on-surface line-clamp-1">Reading Circle Participation</h4>
+<span class="bg-tertiary-container/20 text-tertiary px-2 py-1 rounded-full font-label-sm text-[10px] uppercase tracking-wider">Literacy</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-1">Active participation during story time.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Spacer for bottom nav -->
+<div class="h-8"></div>
+</div>
+</main>
+<!-- Floating Action Button (FAB) - Visible on Mobile for quick capture -->
+<button class="md:hidden fixed bottom-24 right-margin-mobile w-14 h-14 bg-primary text-on-primary rounded-2xl shadow-lg flex items-center justify-center hover:bg-surface-tint active:scale-95 transition-all z-40">
+<span class="material-symbols-outlined text-[24px]">add</span>
+</button>
+<!-- Bottom Navigation Bar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface dark:bg-surface-container-low shadow-[0px_-4px_20px_rgba(109,94,249,0.08)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant min-w-[48px] min-h-[48px] hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]" data-icon="home">home</span>
+<span class="font-label-sm text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant min-w-[48px] min-h-[48px] hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]" data-icon="group">group</span>
+<span class="font-label-sm text-[10px] font-medium">Students</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]" data-icon="add_circle">add_circle</span>
+<span class="font-label-sm text-[10px] font-medium">Capture</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant min-w-[48px] min-h-[48px] hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]" data-icon="analytics">analytics</span>
+<span class="font-label-sm text-[10px] font-medium">Progress</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant min-w-[48px] min-h-[48px] hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]" data-icon="settings">settings</span>
+<span class="font-label-sm text-[10px] font-medium">Settings</span>
+</a>
+</nav>
+</body></html>

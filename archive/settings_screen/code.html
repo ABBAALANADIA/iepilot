@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IEPilot - Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#9cf5c5",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-primary-fixed-variant": "#3c21c8",
+                        "outline-variant": "#c8c4d8",
+                        "surface-tint": "#5543e0",
+                        "outline": "#787587",
+                        "on-primary-fixed": "#140067",
+                        "primary-container": "#6d5ef9",
+                        "on-primary-container": "#ffffff",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#291800",
+                        "inverse-surface": "#213145",
+                        "on-tertiary-container": "#ffffff",
+                        "inverse-primary": "#c5c0ff",
+                        "tertiary": "#815400",
+                        "surface-container-low": "#eff4ff",
+                        "primary-fixed": "#e4dfff",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#006c47",
+                        "on-secondary-fixed": "#002113",
+                        "tertiary-container": "#a26b00",
+                        "on-surface": "#0b1c30",
+                        "primary-fixed-dim": "#c5c0ff",
+                        "secondary-fixed-dim": "#80d8aa",
+                        "surface-dim": "#cbdbf5",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#474555",
+                        "surface-container-high": "#dce9ff",
+                        "primary": "#5442df",
+                        "tertiary-fixed-dim": "#ffb951",
+                        "surface-container": "#e5eeff",
+                        "on-background": "#0b1c30",
+                        "secondary-container": "#99f2c2",
+                        "on-primary": "#ffffff",
+                        "surface": "#f8f9ff",
+                        "surface-variant": "#d3e4fe",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "background": "#f8f9ff",
+                        "tertiary-fixed": "#ffddb3",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#08714b",
+                        "surface-bright": "#f8f9ff",
+                        "on-secondary-fixed-variant": "#005235"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "xl": "48px",
+                        "sm": "12px",
+                        "margin-desktop": "40px",
+                        "gutter": "16px",
+                        "xs": "4px",
+                        "base": "8px",
+                        "md": "20px",
+                        "lg": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Quicksand"],
+                        "headline-lg-mobile": ["Quicksand"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display": ["Quicksand"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Quicksand"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["22px", { "lineHeight": "28px", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background h-full overflow-hidden flex flex-col font-body-md antialiased md:flex-row">
+<!-- TopAppBar (Mobile) -->
+<header class="md:hidden w-full top-0 sticky bg-background text-primary font-headline-lg-mobile text-headline-lg-mobile font-display text-display flex justify-between items-center px-margin-mobile py-base max-w-[800px] mx-auto z-40">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-primary" data-icon="person">person</span>
+</div>
+<span class="font-display text-display text-primary">IEPilot</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-primary" data-icon="notifications">notifications</span>
+</button>
+</header>
+<!-- SideNav (Desktop) -->
+<nav class="hidden md:flex flex-col h-full py-lg h-full w-72 rounded-r-xl shadow-xl shadow-lg bg-surface text-primary font-body-md text-body-md font-label-md text-label-md z-40 relative">
+<div class="px-md mb-lg">
+<div class="flex items-center gap-sm mb-2">
+<span class="font-headline-md text-headline-md text-primary">IEPilot</span>
+</div>
+<div class="flex items-center gap-sm mt-md p-sm bg-surface-container-low rounded-xl">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center overflow-hidden flex-shrink-0">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="person">person</span>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface">IEPilot Assistant</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Co-Navigator Active</div>
+<div class="font-label-sm text-label-sm text-primary mt-xs">Premium Access</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-xs flex-1 px-sm overflow-y-auto">
+<a class="flex items-center gap-sm p-sm rounded-lg text-on-surface-variant mx-2 hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-label-md text-label-md">Lesson Plans</span>
+</a>
+<a class="flex items-center gap-sm p-sm rounded-lg text-on-surface-variant mx-2 hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-label-md text-label-md">IEP Documents</span>
+</a>
+<a class="flex items-center gap-sm p-sm rounded-lg text-on-surface-variant mx-2 hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="event_note">event_note</span>
+<span class="font-label-md text-label-md">Meeting Notes</span>
+</a>
+<a class="flex items-center gap-sm p-sm rounded-lg text-on-surface-variant mx-2 hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="library_books">library_books</span>
+<span class="font-label-md text-label-md">Resource Library</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 overflow-y-auto pb-24 md:pb-8">
+<div class="max-w-[800px] mx-auto px-margin-mobile md:px-margin-desktop py-md md:py-lg">
+<header class="mb-lg">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-xs">Settings</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage your preferences and account.</p>
+</header>
+<div class="flex flex-col gap-md">
+<!-- Account Group -->
+<section>
+<h2 class="font-label-md text-label-md text-primary mb-sm uppercase tracking-wider ml-sm">Account</h2>
+<div class="bg-surface shadow-[0px_4px_20px_rgba(109,94,249,0.08)] rounded-xl overflow-hidden flex flex-col gap-[1px] bg-surface-container-low">
+<a class="flex items-center justify-between p-md bg-surface hover:bg-surface-container-low transition-colors active:scale-[0.98]" href="#">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</div>
+<div>
+<div class="font-body-lg text-body-lg text-on-surface">Profile</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Personal details, email</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-md bg-surface hover:bg-surface-container-low transition-colors active:scale-[0.98]" href="#">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+</div>
+<div>
+<div class="font-body-lg text-body-lg text-on-surface">School District</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Springfield Unified</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+</section>
+<!-- Preferences Group -->
+<section>
+<h2 class="font-label-md text-label-md text-primary mb-sm uppercase tracking-wider ml-sm">Preferences</h2>
+<div class="bg-surface shadow-[0px_4px_20px_rgba(109,94,249,0.08)] rounded-xl overflow-hidden flex flex-col gap-[1px] bg-surface-container-low">
+<a class="flex items-center justify-between p-md bg-surface hover:bg-surface-container-low transition-colors active:scale-[0.98]" href="#">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</div>
+<div>
+<div class="font-body-lg text-body-lg text-on-surface">Notifications</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Alerts, reminders</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</a>
+<div class="flex items-center justify-between p-md bg-surface">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="dark_mode">dark_mode</span>
+</div>
+<div>
+<div class="font-body-lg text-body-lg text-on-surface">Dark Mode</div>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer min-h-[48px] min-w-[48px] justify-end">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[14px] after:left-[10px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- System Group -->
+<section>
+<h2 class="font-label-md text-label-md text-primary mb-sm uppercase tracking-wider ml-sm">System</h2>
+<div class="bg-surface shadow-[0px_4px_20px_rgba(109,94,249,0.08)] rounded-xl overflow-hidden flex flex-col gap-[1px] bg-surface-container-low">
+<a class="flex items-center justify-between p-md bg-surface hover:bg-surface-container-low transition-colors active:scale-[0.98]" href="#">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary text-on-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div>
+<div class="font-body-lg text-body-lg text-on-surface">AI Preferences</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Tuning, suggestions</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-md bg-surface hover:bg-surface-container-low transition-colors active:scale-[0.98]" href="#">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="lock">lock</span>
+</div>
+<div>
+<div class="font-body-lg text-body-lg text-on-surface">Privacy</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Data controls</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-md bg-surface hover:bg-surface-container-low transition-colors active:scale-[0.98]" href="#">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</div>
+<div>
+<div class="font-body-lg text-body-lg text-on-surface">Help &amp; Support</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+</section>
+<div class="flex justify-center mt-md mb-xl">
+<button class="font-label-md text-label-md text-error px-xl py-sm rounded-full hover:bg-error-container transition-colors min-h-[48px]">
+                        Log Out
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface bg-surface text-primary font-label-md text-label-md font-display text-display fixed bottom-0 w-full z-50 rounded-t-xl shadow-[0px_-4px_20px_rgba(109,94,249,0.08)] bg-surface shadow-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors Active: scale-95 transition-all duration-200 min-w-[48px] min-h-[48px]" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm mt-xs">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors Active: scale-95 transition-all duration-200 min-w-[48px] min-h-[48px]" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-sm text-label-sm mt-xs">Students</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors Active: scale-95 transition-all duration-200 min-w-[48px] min-h-[48px]" href="#">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span class="font-label-sm text-label-sm mt-xs">Capture</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors Active: scale-95 transition-all duration-200 min-w-[48px] min-h-[48px]" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-sm text-label-sm mt-xs">Progress</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 hover:bg-surface-container-high transition-colors Active: scale-95 transition-all duration-200 min-w-[48px] min-h-[48px]" href="#">
+<span class="material-symbols-outlined" data-icon="settings" data-weight="fill" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-sm text-label-sm mt-xs">Settings</span>
+</a>
+</nav>
+</body></html>

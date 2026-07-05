@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IEPilot - AI Copilot Chat</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Quicksand:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#9cf5c5",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-primary-fixed-variant": "#3c21c8",
+                        "outline-variant": "#c8c4d8",
+                        "surface-tint": "#5543e0",
+                        "outline": "#787587",
+                        "on-primary-fixed": "#140067",
+                        "primary-container": "#6d5ef9",
+                        "on-primary-container": "#ffffff",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#291800",
+                        "inverse-surface": "#213145",
+                        "on-tertiary-container": "#ffffff",
+                        "inverse-primary": "#c5c0ff",
+                        "tertiary": "#815400",
+                        "surface-container-low": "#eff4ff",
+                        "primary-fixed": "#e4dfff",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#006c47",
+                        "on-secondary-fixed": "#002113",
+                        "tertiary-container": "#a26b00",
+                        "on-surface": "#0b1c30",
+                        "primary-fixed-dim": "#c5c0ff",
+                        "secondary-fixed-dim": "#80d8aa",
+                        "surface-dim": "#cbdbf5",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#474555",
+                        "surface-container-high": "#dce9ff",
+                        "primary": "#5442df",
+                        "tertiary-fixed-dim": "#ffb951",
+                        "surface-container": "#e5eeff",
+                        "on-background": "#0b1c30",
+                        "secondary-container": "#99f2c2",
+                        "on-primary": "#ffffff",
+                        "surface": "#f8f9ff",
+                        "surface-variant": "#d3e4fe",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "background": "#f8f9ff",
+                        "tertiary-fixed": "#ffddb3",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#08714b",
+                        "surface-bright": "#f8f9ff",
+                        "on-secondary-fixed-variant": "#005235"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "xl": "48px",
+                        "sm": "12px",
+                        "margin-desktop": "40px",
+                        "gutter": "16px",
+                        "xs": "4px",
+                        "base": "8px",
+                        "md": "20px",
+                        "lg": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Quicksand"],
+                        "headline-lg-mobile": ["Quicksand"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display": ["Quicksand"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Quicksand"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["22px", { "lineHeight": "28px", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md text-body-md overflow-hidden md:flex-row">
+<!-- TopAppBar (Mobile) / Top Row Web -->
+<header class="w-full top-0 sticky bg-background dark:bg-background z-40 md:hidden block shadow-[0px_4px_20px_rgba(109,94,249,0.08)]">
+<div class="flex justify-between items-center px-margin-mobile py-base w-full max-w-[800px] mx-auto">
+<button class="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 hover:opacity-80 active:scale-95 transition-transform">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A close-up portrait of a friendly teacher in a modern light-mode setting. Soft, natural lighting highlights a welcoming expression. The background is a slightly blurred, clean classroom environment with subtle pastel accents, conveying empathy and professionalism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKwkWk3a4tuTCDJhxWjnkMUuxqzMHO2CkHLpsSF7rHqrh2tldzEIpVvx9_zzqFi0nnLI16w009CHz816rTipYXBC5JaxD37y3uNRaHGlgbktdJ5-SEnCaz8W9Fhxq7vUFqcVKAj8paJQi2yDqgtG3cukENGfr3KBdNMF_FZWqDoeQYZLGg3sAJFT4GC_gfiBcb-jhIoZm4PJF0ZKt5yPie5tBedT0sJYSnHyUUwx8TlcEJ-GAz41ILCHh3_DkUPr3SmdZl0hgCfERv"/>
+</button>
+<h1 class="font-display text-display text-primary dark:text-primary-fixed">IEPilot</h1>
+<button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:opacity-80 active:scale-95 transition-transform rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<!-- NavigationDrawer (Web) -->
+<nav class="h-full w-72 rounded-r-xl bg-surface dark:bg-surface-container shadow-xl hidden md:flex flex-col py-lg z-50 fixed left-0 top-0">
+<div class="px-md mb-lg flex items-center gap-sm">
+<div class="w-12 h-12 rounded-full overflow-hidden flex-shrink-0">
+<img alt="Teacher Portrait" class="w-full h-full object-cover" data-alt="A close-up portrait of a friendly teacher in a modern light-mode setting. Soft, natural lighting highlights a welcoming expression. The background is a slightly blurred, clean classroom environment with subtle pastel accents, conveying empathy and professionalism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWrpmdN5hNb5wnDJOD0e9YhXZulB06DqNPLnDMeUeQdhoTA9M4wcyhK7t5SheKmOwhun2lSFWxhTchi3jEjfMP9t8TXGhop1bw4r2Nn_ZP_gWBz6HUjvrqiD53jJRNXABNB_2T9mDxh5dZCZr7l7Bfkaygwd2sLkjeaWXbGnwddAhlv3OTlsnJo1IiqxFr95DZ_q71XKhT6u9_0JJ5In-edWxnwL_16q2CWOVcXhr3QFc5C6gEWe6wFSNCI__s5fD4vlD5Eac1vz1i"/>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">IEPilot Assistant</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Co-Navigator Active</p>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-xs overflow-y-auto">
+<a class="flex items-center gap-md px-md py-sm hover:bg-surface-container-high text-on-surface-variant mx-2 rounded-lg transition-colors active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-label-md text-label-md">Lesson Plans</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm hover:bg-surface-container-high text-on-surface-variant mx-2 rounded-lg transition-colors active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-label-md text-label-md">IEP Documents</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm hover:bg-surface-container-high text-on-surface-variant mx-2 rounded-lg transition-colors active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="event_note">event_note</span>
+<span class="font-label-md text-label-md">Meeting Notes</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm hover:bg-surface-container-high text-on-surface-variant mx-2 rounded-lg transition-colors active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="library_books">library_books</span>
+<span class="font-label-md text-label-md">Resource Library</span>
+</a>
+</div>
+<div class="px-md mt-auto">
+<p class="font-label-sm text-label-sm text-primary text-center">Premium Access</p>
+</div>
+</nav>
+<!-- Main Content Canvas (Chat Interface) -->
+<main class="flex-1 flex flex-col md:ml-72 relative h-[calc(100vh-64px)] md:h-screen">
+<!-- Header for Chat -->
+<div class="hidden md:flex justify-between items-center px-margin-desktop py-md sticky top-0 bg-background/90 backdrop-blur-md z-30">
+<h1 class="font-headline-lg text-headline-lg text-on-background">Copilot Chat</h1>
+<div class="flex items-center gap-sm">
+<span class="px-sm py-xs bg-surface-container-high rounded-full font-label-sm text-label-sm text-primary">Noah's Context Active</span>
+<button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:opacity-80 active:scale-95 transition-transform rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</div>
+<!-- Chat History -->
+<div class="flex-1 overflow-y-auto px-margin-mobile md:px-margin-desktop py-lg pb-[120px] flex flex-col gap-lg max-w-[800px] w-full mx-auto" id="chat-container">
+<!-- User Message -->
+<div class="flex justify-end w-full">
+<div class="bg-surface-container-highest text-on-surface max-w-[85%] md:max-w-[70%] rounded-2xl rounded-tr-sm px-md py-sm shadow-[0px_4px_20px_rgba(109,94,249,0.04)]">
+<p class="font-body-md text-body-md">What should Noah work on tomorrow?</p>
+</div>
+</div>
+<!-- AI Response Wrapper -->
+<div class="flex flex-col gap-sm w-full">
+<div class="flex items-end gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center flex-shrink-0 shadow-[0px_4px_20px_rgba(109,94,249,0.12)]">
+<span class="material-symbols-outlined text-on-primary-container text-sm" data-icon="smart_toy" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div class="bg-surface text-on-surface max-w-[90%] md:max-w-[80%] rounded-2xl rounded-tl-sm px-md py-sm shadow-[0px_4px_20px_rgba(109,94,249,0.08)]">
+<p class="font-body-md text-body-md mb-md">Based on Noah's progress today, I recommend focusing on his self-regulation goal during morning transition. Here is a structured plan for tomorrow:</p>
+<!-- Bento Grid of Recommendations -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-sm">
+<!-- Card 1: Lesson Suggestion -->
+<div class="bg-surface-container-low rounded-xl p-sm shadow-sm flex flex-col gap-xs border border-outline-variant/30 hover:scale-[0.98] transition-transform cursor-pointer">
+<div class="flex items-center gap-xs text-primary">
+<span class="material-symbols-outlined text-base" data-icon="lightbulb">lightbulb</span>
+<h3 class="font-label-md text-label-md">Lesson Suggestion</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface">Visual Schedule Review</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">5 min prep • Use laminated emotion cards.</p>
+</div>
+<!-- Card 2: Evidence Needed -->
+<div class="bg-surface-container-low rounded-xl p-sm shadow-sm flex flex-col gap-xs border border-outline-variant/30 hover:scale-[0.98] transition-transform cursor-pointer">
+<div class="flex items-center gap-xs text-tertiary">
+<span class="material-symbols-outlined text-base" data-icon="fact_check">fact_check</span>
+<h3 class="font-label-md text-label-md">Evidence Needed</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface">Tally independent transitions</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Goal: 3/5 transitions without verbal prompting.</p>
+</div>
+<!-- Card 3: Recommended Activity -->
+<div class="bg-surface-container-low rounded-xl p-sm shadow-sm flex flex-col gap-xs md:col-span-2 border border-outline-variant/30 hover:scale-[0.98] transition-transform cursor-pointer">
+<div class="flex items-center gap-xs text-secondary">
+<span class="material-symbols-outlined text-base" data-icon="extension">extension</span>
+<h3 class="font-label-md text-label-md">Recommended Activity</h3>
+</div>
+<div class="flex items-start gap-sm mt-xs">
+<div class="w-12 h-12 rounded-lg bg-secondary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="toys">toys</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface">Sensory Bin Sorting</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">10 mins • Focus on fine motor and calming before math block.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-md flex gap-sm flex-wrap">
+<button class="bg-surface-container-high text-primary px-sm py-xs rounded-full font-label-sm text-label-sm hover:bg-surface-container-highest transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span> Add to Tomorrow's Plan
+                            </button>
+<button class="bg-surface-container-high text-on-surface-variant px-sm py-xs rounded-full font-label-sm text-label-sm hover:bg-surface-container-highest transition-colors">
+                                Suggest Alternative
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Spacer to push content up if needed -->
+<div class="h-8"></div>
+</div>
+<!-- Input Area (Fixed Bottom) -->
+<div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-background via-background to-transparent pt-lg pb-md px-margin-mobile md:px-margin-desktop z-30 mb-16 md:mb-0">
+<div class="max-w-[800px] mx-auto relative">
+<input class="w-full bg-[#F1F5F9] focus:bg-white text-on-surface rounded-full py-md pl-md pr-xl font-body-md text-body-md border-0 focus:ring-2 focus:ring-primary shadow-[0px_4px_20px_rgba(109,94,249,0.08)] transition-all placeholder:text-outline h-[56px]" placeholder="Ask Copilot..." type="text"/>
+<button class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-surface-tint active:scale-95 transition-all shadow-[0px_12px_32px_rgba(0,0,0,0.12)]">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface dark:bg-surface-container-low md:hidden shadow-[0px_-4px_20px_rgba(109,94,249,0.08)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 hover:bg-surface-container-high transition-colors active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Students</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span class="font-label-md text-label-md">Capture</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">Progress</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<script>
+        // Simple auto-scroll to bottom of chat
+        const chatContainer = document.getElementById('chat-container');
+        if (chatContainer) {
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+    </script>
+</body></html>
